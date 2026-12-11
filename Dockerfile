@@ -11,8 +11,7 @@ ENV UV_COMPILE_BYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/app/.venv/bin:$PATH" \
     INPUT_PATH=/app/data/penguins.csv \
-    OUTPUT_DIR=/app/output \
-    DB_PATH=/app/output/penguins.db
+    OUTPUT_DIR=/app/output
 
 WORKDIR /app
 
