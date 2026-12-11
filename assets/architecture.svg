@@ -1,127 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="600" viewBox="0 0 1280 600" font-family="Helvetica, Arial, sans-serif">
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
-    </marker>
-  </defs>
-  <rect width="1280" height="600" fill="#ffffff"/>
-
-  <!-- Title -->
-  <text x="640" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Palmer Penguins ETL pipeline: architecture</text>
-
-  <!-- Host machine labels -->
-  <text x="110" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">HOST MACHINE</text>
-  <text x="1170" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#475569">HOST MACHINE</text>
-
-  <!-- Input source -->
-  <rect x="20" y="170" width="180" height="150" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-  <text x="110" y="198" text-anchor="middle" font-size="16" font-weight="bold" fill="#064e3b">Sample input</text>
-  <text x="110" y="222" text-anchor="middle" font-size="14" fill="#064e3b">data/penguins.csv</text>
-  <text x="110" y="246" text-anchor="middle" font-size="12" fill="#065f46">CSV, comma-separated</text>
-  <text x="110" y="264" text-anchor="middle" font-size="12" fill="#065f46">344 rows, 8 columns</text>
-  <text x="110" y="282" text-anchor="middle" font-size="12" fill="#065f46">"NA" = missing value</text>
-  <text x="110" y="306" text-anchor="middle" font-size="11" font-style="italic" fill="#065f46">Host directory ./data</text>
-  <text x="110" y="345" text-anchor="middle" font-size="11" fill="#475569">mounted read-only:</text>
-  <text x="110" y="361" text-anchor="middle" font-size="11" font-family="Courier New, monospace" fill="#475569">-v ./data:/app/data:ro</text>
-
-  <!-- Container boundary -->
-  <rect x="245" y="70" width="790" height="490" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2" stroke-dasharray="10 6"/>
-  <text x="640" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Docker container (image: penguins-etl)</text>
-  <text x="640" y="118" text-anchor="middle" font-size="12" fill="#475569">python:3.12-slim + pandas, pinned by uv.lock · SQLite file database, no external services</text>
-
-  <!-- Extract -->
-  <rect x="270" y="150" width="190" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
-  <text x="365" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e3a8a">Extract</text>
-  <text x="365" y="198" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#1e40af">extract.py</text>
-  <text x="285" y="228" font-size="12.5" fill="#1e3a8a">• Read CSV, every</text>
-  <text x="285" y="246" font-size="12.5" fill="#1e3a8a">   field as text</text>
-  <text x="285" y="270" font-size="12.5" fill="#1e3a8a">• Check the 8 required</text>
-  <text x="285" y="288" font-size="12.5" fill="#1e3a8a">   columns exist</text>
-  <text x="285" y="312" font-size="12.5" fill="#1e3a8a">• Clear error if file or</text>
-  <text x="285" y="330" font-size="12.5" fill="#1e3a8a">   column is missing</text>
-
-  <!-- Transform -->
-  <rect x="530" y="140" width="220" height="250" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
-  <text x="640" y="168" text-anchor="middle" font-size="18" font-weight="bold" fill="#7c2d12">Transform</text>
-  <text x="640" y="188" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#9a3412">transform.py</text>
-  <text x="542" y="216" font-size="12.5" fill="#7c2d12">1. Convert types ("NA" → null,</text>
-  <text x="542" y="234" font-size="12.5" fill="#7c2d12">    measurements → float)</text>
-  <text x="542" y="256" font-size="12.5" fill="#7c2d12">2. Standardize sex → male /</text>
-  <text x="542" y="274" font-size="12.5" fill="#7c2d12">    female / unknown</text>
-  <text x="542" y="296" font-size="12.5" fill="#7c2d12">3. Remove duplicate rows</text>
-  <text x="542" y="318" font-size="12.5" fill="#7c2d12">4. Reject rows missing species,</text>
-  <text x="542" y="336" font-size="12.5" fill="#7c2d12">    island or a valid mass</text>
-  <text x="542" y="358" font-size="12.5" fill="#7c2d12">5. Add body_mass_kg = g / 1000</text>
-  <text x="542" y="380" font-size="12.5" fill="#7c2d12">6. Average by species + island</text>
-
-  <!-- Load -->
-  <rect x="820" y="150" width="190" height="215" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
-  <text x="915" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#4c1d95">Load</text>
-  <text x="915" y="198" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#5b21b6">load.py</text>
-  <text x="833" y="228" font-size="12.5" fill="#4c1d95">• Create output folder</text>
-  <text x="833" y="252" font-size="12.5" fill="#4c1d95">• Write 3 CSV files:</text>
-  <text x="843" y="272" font-size="12" fill="#4c1d95">clean rows,</text>
-  <text x="843" y="290" font-size="12" fill="#4c1d95">species/island summary,</text>
-  <text x="843" y="308" font-size="12" fill="#4c1d95">rejected rows + reason</text>
-  <text x="833" y="334" font-size="12.5" fill="#4c1d95">• Load clean + summary</text>
-  <text x="833" y="352" font-size="12.5" fill="#4c1d95">   tables into SQLite</text>
-
-  <!-- Orchestrator -->
-  <rect x="400" y="430" width="480" height="104" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
-  <text x="640" y="456" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">Orchestrator + run metrics</text>
-  <text x="640" y="474" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#334155">pipeline.py (entry point: penguins-etl)</text>
-  <text x="640" y="496" text-anchor="middle" font-size="12.5" fill="#334155">Calls extract → transform → load in order; reads INPUT_PATH / OUTPUT_DIR</text>
-  <text x="640" y="516" text-anchor="middle" font-size="12.5" fill="#334155">Counts records read, duplicates, rejected, written + elapsed time</text>
-
-  <!-- Data-flow arrows -->
-  <line x1="200" y1="245" x2="266" y2="245" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <text x="222" y="234" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">CSV</text>
-
-  <line x1="460" y1="245" x2="526" y2="245" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <text x="495" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">raw</text>
-  <text x="495" y="236" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">DataFrame</text>
-
-  <line x1="750" y1="245" x2="816" y2="245" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <text x="785" y="208" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">clean,</text>
-  <text x="785" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">summary,</text>
-  <text x="785" y="236" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">rejected</text>
-
-  <line x1="1010" y1="245" x2="1076" y2="245" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <text x="1057" y="220" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">CSV +</text>
-  <text x="1057" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">SQLite</text>
-
-  <!-- Metrics arrow: orchestrator to output -->
-  <path d="M880,482 L1170,482 L1170,429" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
-  <text x="955" y="474" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">JSON (metrics)</text>
-
-  <!-- Control arrows: orchestrator to stages -->
-  <line x1="460" y1="430" x2="380" y2="344" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-  <line x1="640" y1="430" x2="640" y2="394" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-  <line x1="810" y1="430" x2="880" y2="369" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-  <text x="655" y="420" font-size="11" fill="#64748b">calls</text>
-
-  <!-- Output destination -->
-  <rect x="1080" y="140" width="180" height="285" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-  <text x="1170" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#713f12">Saved output</text>
-  <text x="1170" y="190" text-anchor="middle" font-size="13" fill="#713f12">./output/</text>
-  <text x="1092" y="218" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">mass_by_species_</text>
-  <text x="1092" y="233" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">  island.csv</text>
-  <text x="1092" y="258" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">penguins_clean.csv</text>
-  <text x="1092" y="283" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">rejected_rows.csv</text>
-  <text x="1092" y="308" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">metrics.json</text>
-  <text x="1092" y="333" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">penguins.db</text>
-  <text x="1092" y="348" font-size="10.5" fill="#713f12">(SQLite database)</text>
-  <text x="1170" y="376" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">Host directory: files</text>
-  <text x="1170" y="392" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">persist after the</text>
-  <text x="1170" y="408" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">container exits</text>
-  <text x="1170" y="108" text-anchor="middle" font-size="11" fill="#475569">mounted read-write:</text>
-  <text x="1170" y="124" text-anchor="middle" font-size="10.5" font-family="Courier New, monospace" fill="#475569">-v ./output:/app/output</text>
-
-  <!-- Legend -->
-  <line x1="40" y1="530" x2="80" y2="530" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <text x="88" y="534" font-size="12" fill="#334155">data flow</text>
-  <line x1="40" y1="556" x2="80" y2="556" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-  <text x="88" y="560" font-size="12" fill="#334155">function call</text>
-  <rect x="40" y="572" width="40" height="18" fill="none" stroke="#334155" stroke-dasharray="6 4"/>
-  <text x="88" y="586" font-size="12" fill="#334155">container boundary</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="506" viewBox="0 0 960 506" font-family="Arial,sans-serif" fill="#15354b" text-anchor="middle" font-size="18">
+<title>Palmer Penguins ETL and persistent storage</title>
+<rect width="960" height="506" fill="white"/>
+<rect x="12" y="110" width="936" height="260" rx="16" fill="#f0f6fb" stroke="#346183" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="480" y="145" font-weight="bold">Docker container · penguins-etl</text>
+<text x="180" y="28" font-weight="bold">Host input · read-only</text>
+<text x="180" y="55">./data/penguins.csv</text>
+<text x="480" y="340">pipeline.py runs the stages in order and saves run metrics.</text>
+<text x="480" y="452" font-weight="bold">Host output · ./output mounted at /app/output</text>
+<text x="480" y="481">Clean, summary and rejected CSVs, penguins.db and metrics.json persist after exit.</text>
+<g transform="translate(180 178)"><rect x="-126" width="252" height="118" rx="12" fill="white" stroke="#327d79" stroke-width="2"/><text y="33" font-size="22" font-weight="bold" fill="#12645f">Extract</text><text y="68" font-size="17">Read CSV as text</text><text y="94" font-size="17">Check 8 columns</text></g>
+<g transform="translate(480 178)"><rect x="-126" width="252" height="118" rx="12" fill="white" stroke="#327d79" stroke-width="2"/><text y="33" font-size="22" font-weight="bold" fill="#12645f">Transform</text><text y="68" font-size="17">Clean rows, convert g to kg</text><text y="94" font-size="17">Group by species and island</text></g>
+<g transform="translate(780 178)"><rect x="-126" width="252" height="118" rx="12" fill="white" stroke="#327d79" stroke-width="2"/><text y="33" font-size="22" font-weight="bold" fill="#12645f">Load</text><text y="68" font-size="17">Write three CSVs</text><text y="94" font-size="17">Save two SQLite tables</text></g>
+<path d="M180 65V171 M306 236H347 M606 236H647 M780 296V424" stroke="#15354b" stroke-width="3"/>
+<path d="M173 165h14l-7 12z M342 229v14l11-7z M642 229v14l11-7z M773 418h14l-7 12z"/>
+<g font-size="16"><text x="217" y="93">CSV</text><text x="330" y="210">Raw</text><text x="330" y="227">rows</text><text x="630" y="226">Tables</text><text x="669" y="403">CSV, SQLite and JSON</text></g>
 </svg>
