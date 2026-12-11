@@ -79,13 +79,13 @@ The image is published to the GitHub Container Registry, so you can skip the bui
 sample data, so this works from any folder:
 
 ```bash
-docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/<your-github-username>/<repo-name>:v1.0.0
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/dwang1226/penguins-etl:v1.0.0
 ```
 
 Run the tests from the published image:
 
 ```bash
-docker run --rm ghcr.io/<your-github-username>/<repo-name>:v1.0.0 pytest
+docker run --rm ghcr.io/dwang1226/penguins-etl:v1.0.0 pytest
 ```
 
 The workflow in [`.github/workflows/publish-image.yml`](.github/workflows/publish-image.yml) builds the image,
@@ -222,5 +222,5 @@ With [uv](https://docs.astral.sh/uv/) installed: `uv sync`, then `uv run penguin
 * **Libraries:** [pandas](https://pandas.pydata.org/) (BSD-3), [pytest](https://pytest.org/) (MIT),
   [SQLite](https://www.sqlite.org/) via Python's built-in `sqlite3` (public domain),
   [uv](https://github.com/astral-sh/uv) (MIT/Apache-2.0).
-* **Code:** written by YOUR NAME for Data Project 1 (Fall 2026), with help from Claude (Anthropic), an AI assistant.
+* **Code:** written by Diana Wang for Data Project 1 (Fall 2026), with help from Claude (Anthropic), an AI assistant.
   Released under the [MIT License](LICENSE).
