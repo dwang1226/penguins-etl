@@ -1,0 +1,3 @@
+species,island,bill_length_mm,bill_depth_mm,flipper_length_mm,body_mass_g,sex,year,rejection_reason
+Adelie,Torgersen,,,,,unknown,2007,missing or non-numeric body_mass_g
+Gentoo,Biscoe,,,,,unknown,2009,missing or non-numeric body_mass_g

@@ -1,0 +1,26 @@
+[project]
+name = "penguins-etl"
+version = "1.0.0"
+description = "Containerized ETL pipeline that cleans the Palmer Penguins data and summarizes body mass by species and island."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+]
+
+[project.scripts]
+penguins-etl = "penguins_etl.pipeline:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
