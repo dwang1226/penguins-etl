@@ -4,26 +4,35 @@ import argparse
 import json
 import logging
 import os
+import sqlite3
 import sys
 import time
 from pathlib import Path
 
 from penguins_etl.extract import extract
-from penguins_etl.load import load
+from penguins_etl.load import load, load_to_database
 from penguins_etl.transform import transform
 
 DEFAULT_INPUT_PATH = "data/penguins.csv"
 DEFAULT_OUTPUT_DIR = "output"
 METRICS_FILENAME = "metrics.json"
+DB_FILENAME = "penguins.db"
 
 logger = logging.getLogger("penguins_etl")
 
 
-def run_pipeline(input_path: str | Path, output_dir: str | Path) -> dict:
+def run_pipeline(
+    input_path: str | Path,
+    output_dir: str | Path,
+    db_path: str | Path | None = None,
+) -> dict:
     """Extract, transform and load one input file; return the run metrics.
 
-    The metrics are also written to ``<output_dir>/metrics.json``.
+    Results go to CSV files in ``output_dir`` and to a SQLite database at
+    ``db_path`` (default ``<output_dir>/penguins.db``). The metrics are also
+    written to ``<output_dir>/metrics.json``.
     """
+    db_path = Path(db_path) if db_path else Path(output_dir) / DB_FILENAME
     start = time.perf_counter()
 
     raw = extract(input_path)
@@ -40,6 +49,8 @@ def run_pipeline(input_path: str | Path, output_dir: str | Path) -> dict:
     paths = load(result.clean, result.summary, result.rejected, output_dir)
     for name, path in paths.items():
         logger.info("Load: wrote %s table to %s", name, path)
+    paths["database"] = load_to_database(result.clean, result.summary, db_path)
+    logger.info("Load: wrote clean and summary tables to SQLite database %s", db_path)
 
     metrics = {
         "input_path": str(input_path),
@@ -70,6 +81,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=os.environ.get("OUTPUT_DIR", DEFAULT_OUTPUT_DIR),
         help="Directory for the output files (env: OUTPUT_DIR)",
     )
+    parser.add_argument(
+        "--db-path",
+        default=os.environ.get("DB_PATH") or None,
+        help="SQLite database file (env: DB_PATH; default: <output-dir>/penguins.db)",
+    )
     return parser.parse_args(argv)
 
 
@@ -78,8 +94,8 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     args = parse_args(argv)
     try:
-        run_pipeline(args.input, args.output_dir)
-    except (FileNotFoundError, ValueError) as err:
+        run_pipeline(args.input, args.output_dir, args.db_path)
+    except (FileNotFoundError, ValueError, sqlite3.Error) as err:
         logger.error("Pipeline failed: %s", err)
         return 1
     return 0

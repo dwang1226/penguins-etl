@@ -12,13 +12,14 @@ So: 7 read, 1 duplicate removed, 2 rejected, 4 written, 2 summary rows.
 """
 
 import json
+import sqlite3
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from penguins_etl.extract import REQUIRED_COLUMNS, extract
-from penguins_etl.load import CLEAN_FILENAME, SUMMARY_FILENAME, load
+from penguins_etl.load import CLEAN_FILENAME, CLEAN_TABLE, SUMMARY_FILENAME, SUMMARY_TABLE, load, load_to_database
 from penguins_etl.pipeline import main, run_pipeline
 from penguins_etl.transform import (
     add_body_mass_kg,
@@ -186,6 +187,23 @@ def test_load_writes_files_with_expected_fields_and_values(small_csv, tmp_path):
     assert saved_rejected["species"].tolist() == ["Adelie", "Chinstrap"]
 
 
+def test_load_to_database_writes_queryable_tables(small_csv, tmp_path):
+    """Small sample -> SQLite tables with 4 clean rows and the 2 summary rows; a 2nd run does not duplicate."""
+    result = transform(extract(small_csv))
+    db_path = tmp_path / "test.db"
+    load_to_database(result.clean, result.summary, db_path)
+    load_to_database(result.clean, result.summary, db_path)  # re-run replaces, never appends
+
+    with sqlite3.connect(db_path) as conn:
+        clean_count = conn.execute(f"SELECT COUNT(*) FROM {CLEAN_TABLE}").fetchone()[0]
+        summary_rows = conn.execute(
+            f"SELECT species, island, penguin_count, avg_body_mass_kg FROM {SUMMARY_TABLE} ORDER BY species"
+        ).fetchall()
+
+    assert clean_count == 4
+    assert summary_rows == [("Adelie", "Torgersen", 2, 3.8), ("Gentoo", "Biscoe", 2, 5.1)]
+
+
 # --- 5. Complete pipeline -------------------------------------------------
 
 
@@ -204,6 +222,9 @@ def test_full_pipeline_on_small_sample_matches_expected_output(small_csv, fixtur
     assert metrics["summary_rows"] == 2
     saved_metrics = json.loads((tmp_path / "metrics.json").read_text())
     assert saved_metrics["records_written"] == 4
+    with sqlite3.connect(tmp_path / "penguins.db") as conn:
+        db_summary = pd.read_sql(f"SELECT * FROM {SUMMARY_TABLE}", conn)
+    pd.testing.assert_frame_equal(db_summary, expected)
 
 
 def test_full_pipeline_on_real_sample_matches_committed_expected_output(tmp_path):

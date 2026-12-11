@@ -27,7 +27,7 @@
   <!-- Container boundary -->
   <rect x="245" y="70" width="790" height="490" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2" stroke-dasharray="10 6"/>
   <text x="640" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f172a">Docker container (image: penguins-etl)</text>
-  <text x="640" y="118" text-anchor="middle" font-size="12" fill="#475569">python:3.12-slim + pandas, pinned by uv.lock · no external services, runs offline</text>
+  <text x="640" y="118" text-anchor="middle" font-size="12" fill="#475569">python:3.12-slim + pandas, pinned by uv.lock · SQLite file database, no external services</text>
 
   <!-- Extract -->
   <rect x="270" y="150" width="190" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
@@ -55,7 +55,7 @@
   <text x="542" y="380" font-size="12.5" fill="#7c2d12">6. Average by species + island</text>
 
   <!-- Load -->
-  <rect x="820" y="150" width="190" height="190" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="820" y="150" width="190" height="215" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
   <text x="915" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#4c1d95">Load</text>
   <text x="915" y="198" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#5b21b6">load.py</text>
   <text x="833" y="228" font-size="12.5" fill="#4c1d95">• Create output folder</text>
@@ -63,6 +63,8 @@
   <text x="843" y="272" font-size="12" fill="#4c1d95">clean rows,</text>
   <text x="843" y="290" font-size="12" fill="#4c1d95">species/island summary,</text>
   <text x="843" y="308" font-size="12" fill="#4c1d95">rejected rows + reason</text>
+  <text x="833" y="334" font-size="12.5" fill="#4c1d95">• Load clean + summary</text>
+  <text x="833" y="352" font-size="12.5" fill="#4c1d95">   tables into SQLite</text>
 
   <!-- Orchestrator -->
   <rect x="400" y="430" width="480" height="104" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
@@ -85,20 +87,21 @@
   <text x="785" y="236" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">rejected</text>
 
   <line x1="1010" y1="245" x2="1076" y2="245" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
-  <text x="1057" y="234" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">CSV</text>
+  <text x="1057" y="220" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">CSV +</text>
+  <text x="1057" y="234" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">SQLite</text>
 
   <!-- Metrics arrow: orchestrator to output -->
-  <path d="M880,482 L1170,482 L1170,404" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <path d="M880,482 L1170,482 L1170,429" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
   <text x="955" y="474" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">JSON (metrics)</text>
 
   <!-- Control arrows: orchestrator to stages -->
   <line x1="460" y1="430" x2="380" y2="344" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
   <line x1="640" y1="430" x2="640" y2="394" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
-  <line x1="810" y1="430" x2="880" y2="344" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <line x1="810" y1="430" x2="880" y2="369" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
   <text x="655" y="420" font-size="11" fill="#64748b">calls</text>
 
   <!-- Output destination -->
-  <rect x="1080" y="140" width="180" height="260" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <rect x="1080" y="140" width="180" height="285" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
   <text x="1170" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#713f12">Saved output</text>
   <text x="1170" y="190" text-anchor="middle" font-size="13" fill="#713f12">./output/</text>
   <text x="1092" y="218" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">mass_by_species_</text>
@@ -106,9 +109,11 @@
   <text x="1092" y="258" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">penguins_clean.csv</text>
   <text x="1092" y="283" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">rejected_rows.csv</text>
   <text x="1092" y="308" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">metrics.json</text>
-  <text x="1170" y="342" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">Host directory: files</text>
-  <text x="1170" y="358" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">persist after the</text>
-  <text x="1170" y="374" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">container exits</text>
+  <text x="1092" y="333" font-size="11.5" font-family="Courier New, monospace" fill="#713f12">penguins.db</text>
+  <text x="1092" y="348" font-size="10.5" fill="#713f12">(SQLite database)</text>
+  <text x="1170" y="376" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">Host directory: files</text>
+  <text x="1170" y="392" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">persist after the</text>
+  <text x="1170" y="408" text-anchor="middle" font-size="11" font-style="italic" fill="#854d0e">container exits</text>
   <text x="1170" y="108" text-anchor="middle" font-size="11" fill="#475569">mounted read-write:</text>
   <text x="1170" y="124" text-anchor="middle" font-size="10.5" font-family="Courier New, monospace" fill="#475569">-v ./output:/app/output</text>
 

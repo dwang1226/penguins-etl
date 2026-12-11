@@ -5,10 +5,11 @@
   "records_rejected": 2,
   "records_written": 342,
   "summary_rows": 5,
-  "elapsed_seconds": 0.018,
+  "elapsed_seconds": 0.0368,
   "output_files": {
     "clean": "/app/output/penguins_clean.csv",
     "summary": "/app/output/mass_by_species_island.csv",
-    "rejected": "/app/output/rejected_rows.csv"
+    "rejected": "/app/output/rejected_rows.csv",
+    "database": "/app/output/penguins.db"
   }
 }
