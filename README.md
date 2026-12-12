@@ -48,7 +48,7 @@ The main result is [mass_by_species_island.csv](expected_output/mass_by_species_
 - **Published image** — Run the bundled sample without building locally.
 
 ```sh
-docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/dwang1226/penguins-etl:v1.0.0
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/dwang1226/penguins-etl:v1.0.1
 ```
 
 ## Credits and license
